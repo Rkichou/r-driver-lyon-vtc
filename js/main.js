@@ -1,21 +1,22 @@
 const menuButton = document.querySelector('.menu-toggle');
 const navLinks = document.querySelector('.nav-links');
 
-if (menuButton && navLinks) {
-  menuButton.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('open');
-    menuButton.setAttribute('aria-expanded', String(isOpen));
-    menuButton.textContent = isOpen ? '×' : '☰';
-  });
-
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      menuButton.setAttribute('aria-expanded', 'false');
-      menuButton.textContent = '☰';
-    });
-  });
+function setMenu(open) {
+  navLinks.classList.toggle('open', open);
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+  menuButton.textContent = open ? '×' : '☰';
 }
+menuButton.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+document.addEventListener('click', event => {
+  if (!menuButton.contains(event.target)) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+    setMenu(false);
+    menuButton.focus();
+  }
+});
 
 const form = document.querySelector('#bookingForm');
 const { date, time, pickup, dropoff, passengers, bags, notes } = form.elements;
