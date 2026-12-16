@@ -86,18 +86,15 @@
             <div class="form-grid">
               <div class="field full autocomplete-wrap">
                 <label for="pickup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>Lieu de prise en charge</label>
-                <input id="pickup" name="pickup" placeholder="Saisir une adresse, gare ou aéroport..." autocomplete="off" required>
+                <input id="pickup" name="pickup" placeholder="Saisir une adresse, gare ou aéroport..." autocomplete="off" aria-describedby="address-info" required>
                 <ul class="suggestions-list" id="pickupSuggestions" role="listbox" aria-label="Suggestions de départ"></ul>
               </div>
               <div class="field full autocomplete-wrap">
                 <label for="dropoff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V3h14l-3 5 3 5H5"/></svg>Destination ou prestation</label>
-                <input id="dropoff" name="dropoff" placeholder="Saisir une destination ou prestation..." autocomplete="off" required>
+                <input id="dropoff" name="dropoff" placeholder="Saisir une destination ou prestation..." autocomplete="off" aria-describedby="address-info" required>
                 <ul class="suggestions-list" id="dropoffSuggestions" role="listbox" aria-label="Suggestions de destination"></ul>
               </div>
-              <label class="online-choice">
-                <input type="checkbox" id="online">
-                <span>Recherche en ligne facultative. Photon reçoit la saisie dès 3 caractères.</span>
-              </label>
+              <p class="address-note" id="address-info">Dès 2 caractères, votre saisie est transmise à Photon pour suggérer des adresses. <a href="confidentialite.html">En savoir plus</a></p>
               <div class="field">
                 <label for="date"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21V21H3ZM7 3v4m10-4v4M3 10h18"/></svg>Date du trajet</label>
                 <input id="date" name="date" type="date" required>

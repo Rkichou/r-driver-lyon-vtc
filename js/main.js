@@ -86,7 +86,6 @@ const places = [
   'Gare de Lyon Part-Dieu', 'Gare de Lyon Perrache',
   'Aéroport Lyon-Saint-Exupéry (LYS)', 'Place Bellecour, Lyon', 'Eurexpo Lyon, Chassieu'
 ];
-const online = document.querySelector('#online');
 function normalize(value) {
   return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/-/g, ' ');
 }
@@ -141,7 +140,7 @@ function autocomplete(input) {
       if (signal.aborted || active >= 0 || document.activeElement !== input || input.value.trim() !== query) return;
       const remote = features.map(({ properties: p }) => [
         p.name, [p.housenumber, p.street].filter(Boolean).join(' '),
-        [p.postcode, p.city].filter(Boolean).join(' '), p.country !== 'France' && p.country
+        [p.postcode, p.city || p.locality].filter(Boolean).join(' '), p.country !== 'France' && p.country
       ].filter(Boolean).join(', ')).filter(Boolean);
       show([...new Set([...local, ...remote])].slice(0, 7));
     } catch {
@@ -154,15 +153,14 @@ function autocomplete(input) {
     const query = input.value.trim();
     const local = places.filter(place => normalize(place).includes(normalize(query)));
     show(local);
-    if (online.checked && query.length >= 3) {
+    if (query.length >= 2) {
       controller = new AbortController();
       timer = setTimeout(() => search(query, local, controller.signal), 300);
     }
   }
   input.addEventListener('input', refresh);
-  input.addEventListener('focus', refresh);
+  input.addEventListener('focus', () => { if (!input.value.trim()) refresh(); });
   input.addEventListener('blur', close);
-  online.addEventListener('change', close);
   input.addEventListener('keydown', e => {
     if (e.isComposing) return;
     if (e.key === 'Escape') return close();
