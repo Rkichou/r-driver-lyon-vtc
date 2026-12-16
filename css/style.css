@@ -475,21 +475,15 @@ footer a:hover { color: var(--champagne); }
 .faq-item summary::-webkit-details-marker {
   display: none;
 }
-.faq-item summary::after {
-  content: "+";
-  flex: 0 0 28px;
-  height: 28px;
-  display: grid;
-  place-items: center;
+.faq-icon {
+  flex: none;
   border-radius: 50%;
   background: var(--navy);
-  color: var(--champagne);
-  font-size: 16px;
-  font-weight: 700;
+  stroke: var(--champagne);
+  stroke-width: 2.2;
+  stroke-linecap: round;
 }
-.faq-item[open] summary::after {
-  content: "−";
-}
+.faq-item[open] .faq-icon .vertical { display: none; }
 .faq-item p {
   margin: 14px 0 0;
   padding-top: 14px;
