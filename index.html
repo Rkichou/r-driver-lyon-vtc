@@ -3,11 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="R-Driver Lyon — Service de chauffeur privé VTC haut de gamme à Lyon, gares, aéroport Lyon-Saint-Exupéry, réservation par WhatsApp.">
-  <title>R-Driver Lyon — Chauffeur Privé &amp; Transferts VTC</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>VTC Lyon – Chauffeur privé, gares et aéroport | R-Driver Lyon</title>
+  <meta name="description" content="Réservez un chauffeur VTC à Lyon pour vos trajets vers Saint-Exupéry, Part-Dieu et Perrache. Demandez le tarif et les disponibilités par WhatsApp ou téléphone.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0f1722">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="images/accueil-sm.webp" as="image" media="(max-width: 950px)">
+  <link rel="preload" href="images/accueil.webp" as="image" media="(min-width: 951px)">
+  <link rel="preload" href="fonts/plus-jakarta-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="R-Driver Lyon – Votre chauffeur privé à Lyon">
+  <meta property="og:description" content="Gares, aéroport et longues distances. Préparez votre trajet en VTC et contactez le chauffeur sur WhatsApp.">
+  <meta property="og:image" content="images/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustration d’une berline sur les quais de Saône à Lyon">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "serviceType": "Chauffeur privé VTC sur réservation",
+    "areaServed": {"@type": "City", "name": "Lyon"},
+    "provider": {"@type": "Organization", "name": "R-Driver Lyon", "telephone": "+33758515356"}
+  }
+  </script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -56,32 +77,37 @@
           </div>
         </div>
 
-        <div class="booking-card" id="reservation">
+        <div class="booking-card" id="reservation" tabindex="-1">
           <h2>Votre trajet</h2>
-          <p class="sub">Votre chauffeur adapte le véhicule au nombre de passagers et de bagages.</p>
+          <p class="sub">Capacité à confirmer avec le chauffeur.</p>
+          <noscript>Pour réserver sans JavaScript, <a href="tel:+33758515356">appelez le 07 58 51 53 56</a>.</noscript>
           <form id="bookingForm" method="post">
             <div class="selection" hidden><span></span><button type="button" aria-label="Retirer la prestation">×</button></div>
             <div class="form-grid">
-          <div class="field full autocomplete-wrap">
-                <label for="pickup">Lieu de prise en charge</label>
+              <div class="field full autocomplete-wrap">
+                <label for="pickup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>Lieu de prise en charge</label>
                 <input id="pickup" name="pickup" placeholder="Saisir une adresse, gare ou aéroport..." autocomplete="off" required>
                 <ul class="suggestions-list" id="pickupSuggestions" role="listbox" aria-label="Suggestions de départ"></ul>
               </div>
               <div class="field full autocomplete-wrap">
-                <label for="dropoff">Destination ou prestation</label>
+                <label for="dropoff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V3h14l-3 5 3 5H5"/></svg>Destination ou prestation</label>
                 <input id="dropoff" name="dropoff" placeholder="Saisir une destination ou prestation..." autocomplete="off" required>
                 <ul class="suggestions-list" id="dropoffSuggestions" role="listbox" aria-label="Suggestions de destination"></ul>
               </div>
+              <label class="online-choice">
+                <input type="checkbox" id="online">
+                <span>Recherche en ligne facultative. Photon reçoit la saisie dès 3 caractères.</span>
+              </label>
               <div class="field">
-                <label for="date">Date du trajet</label>
+                <label for="date"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21V21H3ZM7 3v4m10-4v4M3 10h18"/></svg>Date du trajet</label>
                 <input id="date" name="date" type="date" required>
               </div>
               <div class="field">
-                <label for="time">Heure souhaitée</label>
+                <label for="time"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg>Heure à Lyon</label>
                 <input id="time" name="time" type="time" required>
               </div>
               <div class="field">
-                <label for="passengers">Nombre de passagers</label>
+                <label for="passengers">Passagers</label>
                 <select id="passengers" name="passengers" required>
                   <option>1 passager</option><option>2 passagers</option><option>3 passagers</option>
                   <option>4 passagers</option><option>5 passagers</option><option>6 passagers</option>
@@ -98,8 +124,7 @@
               </div>
             </div>
             <button class="btn btn-primary" type="submit" disabled>Continuer sur WhatsApp <span>→</span></button>
-            <p class="form-note">Envoyez le message dans WhatsApp. Le chauffeur vous répondra pour confirmer le trajet.</p>
-            <p id="formMessage" class="form-note" role="status" aria-live="polite"></p>
+            <p class="form-note">WhatsApp recevra les détails du trajet. Envoyez ensuite le message et attendez la confirmation du chauffeur. <a href="confidentialite.html">Confidentialité</a></p>
           </form>
         </div>
       </div>
@@ -134,7 +159,7 @@
         </div>
         <div class="service-grid">
           <article class="service-card">
-            <img class="service-image" src="images/aeroport.jpg" loading="lazy" alt="">
+            <img class="service-image" width="800" height="531" src="images/aeroport.webp" srcset="images/aeroport-sm.webp 480w, images/aeroport.webp 800w" sizes="(max-width: 700px) 94vw, (max-width: 1200px) 49vw, 600px" loading="lazy" alt="">
             <div class="service-content">
               <h3>Transferts aéroport</h3>
               <p>Au départ ou à l’arrivée de Lyon-Saint-Exupéry, indiquez votre terminal et votre numéro de vol.</p>
@@ -142,7 +167,7 @@
             </div>
           </article>
           <article class="service-card">
-            <img class="service-image" src="images/gare.jpg" loading="lazy" alt="">
+            <img class="service-image" width="850" height="1274" src="images/gare.webp" srcset="images/gare-sm.webp 480w, images/gare.webp 850w" sizes="(max-width: 700px) 94vw, (max-width: 1200px) 49vw, 600px" loading="lazy" alt="">
             <div class="service-content">
               <h3>Gares et longues distances</h3>
               <p>Retrouvez votre chauffeur à Part-Dieu ou Perrache, ou organisez un trajet vers Annecy, Chambéry ou les Alpes.</p>
@@ -150,7 +175,7 @@
             </div>
           </article>
           <article class="service-card">
-            <img class="service-image" src="images/affaires.jpg" loading="lazy" alt="">
+            <img class="service-image" width="800" height="534" src="images/affaires.webp" srcset="images/affaires-sm.webp 480w, images/affaires.webp 800w" sizes="(max-width: 700px) 94vw, (max-width: 1200px) 49vw, 600px" loading="lazy" alt="">
             <div class="service-content">
               <h3>Mise à disposition</h3>
               <p>Pour un salon à Eurexpo ou une journée de rendez-vous, précisez vos étapes et la durée souhaitée.</p>
@@ -163,7 +188,7 @@
 
     <section id="chauffeur" aria-labelledby="driver-title">
       <div class="container driver-layout">
-        <img src="images/chauffeur.jpg" alt="" loading="lazy" class="driver-photo">
+        <img width="960" height="640" src="images/chauffeur.webp" srcset="images/chauffeur-sm.webp 480w, images/chauffeur.webp 960w" sizes="(max-width: 700px) 94vw, (max-width: 1200px) 49vw, 600px" alt="" loading="lazy" class="driver-photo">
         <div class="driver-copy">
           <div class="eyebrow">Votre chauffeur privé</div>
           <h2 id="driver-title">Pourquoi choisir <em>R-Driver Lyon ?</em></h2>
@@ -182,24 +207,25 @@
           <p>Choisissez votre destination pour la retrouver dans le formulaire.</p>
         </div>
         <div class="places">
-          <a href="#reservation" data-place="Aéroport Lyon-Saint-Exupéry (LYS)">
-            <img src="images/saint-exupery.jpg" loading="lazy" alt="">
+          <a href="#reservation" data-id="saint-exupery" data-place="Aéroport Lyon-Saint-Exupéry (LYS)">
+            <img width="960" height="540" src="images/saint-exupery.webp" srcset="images/saint-exupery-sm.webp 480w, images/saint-exupery.webp 960w" sizes="(max-width: 700px) 94vw, (max-width: 1200px) 49vw, 600px" loading="lazy" alt="">
             <span>Aéroport Lyon-Saint-Exupéry</span>
           </a>
-          <a href="#reservation" data-place="Gare de Lyon Part-Dieu">
-            <img src="images/part-dieu.jpg" loading="lazy" alt="">
+          <a href="#reservation" data-id="part-dieu" data-place="Gare de Lyon Part-Dieu">
+            <img width="960" height="720" src="images/part-dieu.webp" srcset="images/part-dieu-sm.webp 480w, images/part-dieu.webp 960w" sizes="(max-width: 700px) 94vw, (max-width: 1200px) 49vw, 600px" loading="lazy" alt="">
             <span>Gare Part-Dieu</span>
           </a>
-          <a href="#reservation" data-place="Gare de Lyon Perrache">
-            <img src="images/perrache.jpg" loading="lazy" alt="">
+          <a href="#reservation" data-id="perrache" data-place="Gare de Lyon Perrache">
+            <img width="960" height="720" src="images/perrache.webp" srcset="images/perrache-sm.webp 480w, images/perrache.webp 960w" sizes="(max-width: 700px) 94vw, (max-width: 1200px) 49vw, 600px" loading="lazy" alt="">
             <span>Gare Perrache</span>
           </a>
-          <a href="#reservation" data-place="Place Bellecour, Lyon">
-            <img src="images/bellecour.jpg" loading="lazy" alt="">
+          <a href="#reservation" data-id="bellecour" data-place="Place Bellecour, Lyon">
+            <img width="960" height="720" src="images/bellecour.webp" srcset="images/bellecour-sm.webp 480w, images/bellecour.webp 960w" sizes="(max-width: 700px) 94vw, (max-width: 1200px) 49vw, 600px" loading="lazy" alt="">
             <span>Lyon centre · Bellecour</span>
           </a>
         </div>
-        <details class="credits">
+        <nav class="guides" aria-label="Guides de prise en charge">Guides pratiques <a href="vtc-saint-exupery.html">Aéroport</a> <a href="vtc-part-dieu.html">Part-Dieu</a> <a href="vtc-perrache.html">Perrache</a> <a href="vtc-bellecour.html">Bellecour</a></nav>
+        <details id="credits" class="credits">
           <summary>Crédits photos</summary>
           Photos redimensionnées et recadrées sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> via Wikimedia Commons.
           <a href="https://commons.wikimedia.org/wiki/File:LyonStExepuryNOV2018-1.jpg">Aéroport Lyon-Saint-Exupéry</a> — Milliped ·
@@ -297,17 +323,14 @@
           <h3>Contacter le chauffeur</h3>
           <ul>
             <li><a href="tel:+33758515356">07 58 51 53 56</a></li>
-            <li><a href="mailto:contact@rdriver-lyon.fr">contact@rdriver-lyon.fr</a></li>
             <li><a href="https://wa.me/33758515356">Écrire sur WhatsApp <span aria-hidden="true">↗</span></a></li>
           </ul>
         </div>
       </div>
       <div class="copyright">
         <span>© 2026 R-Driver Lyon</span>
-        <details>
-          <summary>Données de réservation</summary>
-          <p>Pour suggérer des lieux, le site transmet le texte saisi dans les champs d’adresse à Photon (Komoot). Lorsque vous continuez sur WhatsApp, les informations du trajet sont transmises à WhatsApp pour préparer le message. Vérifiez-le avant de l’envoyer au chauffeur.</p>
-        </details>
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="confidentialite.html">Confidentialité</a>
         <a href="#accueil">Haut de page ↑</a>
       </div>
     </div>
