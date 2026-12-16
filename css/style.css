@@ -543,7 +543,9 @@ footer a:hover { color: var(--champagne); }
 /* Réservation et navigation au clavier */
 .field label { display:flex; align-items:center; gap:6px; }
 .field label svg { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
-.address-note { grid-column:1/-1; margin:0; color:var(--ink-soft); font-size:12px; line-height:1.5; }
+.privacy-note { margin-top:5px; }
+.privacy-note a { display:inline-flex; align-items:center; gap:6px; padding:5px 0; }
+.privacy-note svg { flex:none; }
 .booking-card a, .legal a { text-decoration:underline; text-underline-offset:3px; }
 .form-note:empty { display:none; }
 .suggestions-list li { font-size:14px; color:var(--navy); min-height:44px; }

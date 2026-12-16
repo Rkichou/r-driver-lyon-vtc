@@ -94,7 +94,6 @@
                 <input id="dropoff" name="dropoff" placeholder="Saisir une destination ou prestation..." autocomplete="off" aria-describedby="address-info" required>
                 <ul class="suggestions-list" id="dropoffSuggestions" role="listbox" aria-label="Suggestions de destination"></ul>
               </div>
-              <p class="address-note" id="address-info">Dès 2 caractères, votre saisie est transmise à Photon pour suggérer des adresses. <a href="confidentialite.html">En savoir plus</a></p>
               <div class="field">
                 <label for="date"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21V21H3ZM7 3v4m10-4v4M3 10h18"/></svg>Date du trajet</label>
                 <input id="date" name="date" type="date" required>
@@ -121,7 +120,11 @@
               </div>
             </div>
             <button class="btn btn-primary" type="submit" disabled>Continuer sur WhatsApp <span>→</span></button>
-            <p class="form-note">WhatsApp recevra les détails du trajet. Envoyez ensuite le message et attendez la confirmation du chauffeur. <a href="confidentialite.html">Confidentialité</a></p>
+            <p class="form-note">WhatsApp recevra les détails du trajet. Envoyez ensuite le message et attendez la confirmation du chauffeur.</p>
+            <p class="form-note privacy-note">
+              <a href="confidentialite.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>Confidentialité et utilisation de vos données</a>
+              <span id="address-info" hidden>Les suggestions utilisent Photon dès deux caractères saisis.</span>
+            </p>
           </form>
         </div>
       </div>
