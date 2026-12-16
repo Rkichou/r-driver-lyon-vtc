@@ -20,6 +20,30 @@ document.addEventListener('keydown', event => {
 
 const form = document.querySelector('#bookingForm');
 const { date, time, pickup, dropoff, passengers, bags, notes } = form.elements;
+const selection = form.querySelector('.selection');
+const serviceName = selection.querySelector('span');
+document.querySelectorAll('.service-card .text-link').forEach(link => {
+  link.addEventListener('click', () => {
+    serviceName.textContent = link.closest('article').querySelector('h3').textContent;
+    selection.hidden = false;
+  });
+});
+selection.querySelector('button').addEventListener('click', () => {
+  selection.hidden = true;
+  serviceName.textContent = '';
+  pickup.focus();
+});
+
+document.querySelectorAll('[data-place]').forEach(link => {
+  link.addEventListener('click', () => {
+    dropoff.value = link.dataset.place;
+    dropoff.setCustomValidity('');
+    document.getElementById('dropoffSuggestions').classList.remove('open');
+    selection.hidden = true;
+    serviceName.textContent = '';
+  });
+});
+
 const paris = new Intl.DateTimeFormat('sv-SE', {
   timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit',
   hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
@@ -43,6 +67,7 @@ form.addEventListener('submit', event => {
 
   const message = [
     'Bonjour R-Driver Lyon, je souhaite réserver un trajet.',
+    !selection.hidden && 'Prestation : ' + serviceName.textContent,
     'Départ : ' + pickup.value.trim(),
     'Destination : ' + dropoff.value.trim(),
     'Le ' + date.value.split('-').reverse().join('/') + ' à ' + time.value + ' (heure de Paris)',

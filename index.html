@@ -30,6 +30,7 @@
       <nav id="navigation" class="nav-links" aria-label="Navigation principale">
         <a href="#accueil">Accueil</a>
         <a href="#prestations">Prestations</a>
+        <a href="#chauffeur">Chauffeur</a>
         <a href="#faq">FAQ</a>
       </nav>
       <div class="nav-actions">
@@ -59,6 +60,7 @@
           <h2>Votre trajet</h2>
           <p class="sub">Votre chauffeur adapte le véhicule au nombre de passagers et de bagages.</p>
           <form id="bookingForm" method="post">
+            <div class="selection" hidden><span></span><button type="button" aria-label="Retirer la prestation">×</button></div>
             <div class="form-grid">
           <div class="field full autocomplete-wrap">
                 <label for="pickup">Lieu de prise en charge</label>
@@ -105,10 +107,22 @@
 
     <div class="benefits">
       <div class="container benefit-grid">
-        <div class="benefit"><span class="benefit-icon">◷</span><div><strong>Ponctualité absolue</strong><small>Arrivée anticipée sur chaque mission</small></div></div>
-        <div class="benefit"><span class="benefit-icon">✦</span><div><strong>Confort première classe</strong><small>Véhicules récents, Wi-Fi &amp; rafraîchissements</small></div></div>
-        <div class="benefit"><span class="benefit-icon">⌖</span><div><strong>Accueil pancarte</strong><small>En terminal aéroport ou en tête de quai</small></div></div>
-        <div class="benefit"><span class="benefit-icon">◈</span><div><strong>Tarification transparente</strong><small>Prix connu d'avance, sans supplément caché</small></div></div>
+        <div class="benefit">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16v13H9l-5 4z M8 9h8 M8 13h5"/></svg>
+          <div><strong>Contact direct</strong><small>Échangez avec votre chauffeur</small></div>
+        </div>
+        <div class="benefit">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17v-6l3-6h12l3 6v6H3z M3 11h18 M6 17v3 M18 17v3 M6 14h2 M16 14h2"/></svg>
+          <div><strong>Véhicule adapté</strong><small>Selon le groupe et les bagages</small></div>
+        </div>
+        <div class="benefit">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h9l9 9-8 8-10-10z M8 8h.1"/></svg>
+          <div><strong>Tarif annoncé</strong><small>Avant de confirmer la course</small></div>
+        </div>
+        <div class="benefit">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>
+          <div><strong>Rendez-vous précis</strong><small>Lieu et heure convenus ensemble</small></div>
+        </div>
       </div>
     </div>
 
@@ -116,77 +130,120 @@
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">Nos prestations</div>
-          <h2>Des solutions sur mesure au départ de Lyon</h2>
-          <p>Que vous voyagiez pour affaires ou à titre personnel, R-Driver Lyon s'adapte à vos exigences horaires et logistiques.</p>
+          <h2>Vos trajets à Lyon et au-delà</h2>
         </div>
         <div class="service-grid">
           <article class="service-card">
-            <div class="service-image" style="background-image:url('images/aeroport.jpg')"></div>
+            <img class="service-image" src="images/aeroport.jpg" loading="lazy" alt="">
             <div class="service-content">
-              <h3>Transferts Aéroports</h3>
-              <p>Liaisons directes avec Lyon-Saint-Exupéry, Genève Cointrin et Grenoble avec suivi automatique des horaires de vol.</p>
-              <a class="text-link" href="#reservation">Réserver ce transfert →</a>
+              <h3>Transferts aéroport</h3>
+              <p>Au départ ou à l’arrivée de Lyon-Saint-Exupéry, indiquez votre terminal et votre numéro de vol.</p>
+              <a class="text-link" href="#reservation">Préparer mon transfert<span aria-hidden="true">↗</span></a>
             </div>
           </article>
           <article class="service-card">
-            <div class="service-image" style="background-image:url('images/gare.jpg')"></div>
+            <img class="service-image" src="images/gare.jpg" loading="lazy" alt="">
             <div class="service-content">
-              <h3>Gares &amp; Longues Distances</h3>
-              <p>Prise en charge fluide à Part-Dieu et Perrache, ainsi que trajets vers les stations de ski, Annecy, Chambéry et grandes métropoles.</p>
-              <a class="text-link" href="#reservation">Planifier un trajet →</a>
+              <h3>Gares et longues distances</h3>
+              <p>Retrouvez votre chauffeur à Part-Dieu ou Perrache, ou organisez un trajet vers Annecy, Chambéry ou les Alpes.</p>
+              <a class="text-link" href="#reservation">Planifier mon trajet<span aria-hidden="true">↗</span></a>
             </div>
           </article>
           <article class="service-card">
-            <div class="service-image" style="background-image:url('images/affaires.jpg')"></div>
+            <img class="service-image" src="images/affaires.jpg" loading="lazy" alt="">
             <div class="service-content">
-              <h3>Mise à Disposition &amp; Affaires</h3>
-              <p>Chauffeur dédié à l'heure, à la demi-journée ou à la journée pour Eurexpo, séminaires, dîners, mariages et escapades viticoles.</p>
-              <a class="text-link" href="#reservation">Demander un devis →</a>
+              <h3>Mise à disposition</h3>
+              <p>Pour un salon à Eurexpo ou une journée de rendez-vous, précisez vos étapes et la durée souhaitée.</p>
+              <a class="text-link" href="#reservation">Demander un devis<span aria-hidden="true">↗</span></a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="journey" id="etapes">
+    <section id="chauffeur" aria-labelledby="driver-title">
+      <div class="container driver-layout">
+        <img src="images/chauffeur.jpg" alt="" loading="lazy" class="driver-photo">
+        <div class="driver-copy">
+          <div class="eyebrow">Votre chauffeur privé</div>
+          <h2 id="driver-title">Pourquoi choisir <em>R-Driver Lyon ?</em></h2>
+          <p>Vous arrivez à Part-Dieu avec plusieurs valises ? Vous avez un vol tôt le matin à Saint-Exupéry ? J’organise votre trajet avec vous, dès le premier échange.</p>
+          <p>Indiquez-moi votre horaire, le nombre de passagers et vos bagages. Je vous propose un véhicule adapté et nous convenons ensemble du lieu de rendez-vous.</p>
+          <a class="btn btn-primary" href="tel:+33758515356">M’appeler au 07 58 51 53 56</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="destinations" aria-labelledby="destinations-title">
       <div class="container">
         <div class="section-head">
-          <div class="eyebrow">En toute simplicité</div>
-          <h2>Réservez en trois étapes</h2>
-          <p>Une organisation fluide de votre demande jusqu'à votre arrivée à destination.</p>
+          <div class="eyebrow">Nos destinations</div>
+          <h2 id="destinations-title">Où allez-vous à Lyon ?</h2>
+          <p>Choisissez votre destination pour la retrouver dans le formulaire.</p>
         </div>
-        <div class="steps">
-          <div class="step"><div class="step-number">01</div><h3>Indiquez votre itinéraire</h3><p>Renseignez vos adresses, horaires et nombre de passagers.</p></div>
-          <div class="step"><div class="step-number">02</div><h3>Demande sur WhatsApp</h3><p>Envoyez le message prérempli et attendez la confirmation du chauffeur et du tarif.</p></div>
-          <div class="step"><div class="step-number">03</div><h3>Voyagez sereinement</h3><p>Votre chauffeur R-Driver Lyon vous accueille ponctuellement à l'adresse convenue.</p></div>
+        <div class="places">
+          <a href="#reservation" data-place="Aéroport Lyon-Saint-Exupéry (LYS)">
+            <img src="images/saint-exupery.jpg" loading="lazy" alt="">
+            <span>Aéroport Lyon-Saint-Exupéry</span>
+          </a>
+          <a href="#reservation" data-place="Gare de Lyon Part-Dieu">
+            <img src="images/part-dieu.jpg" loading="lazy" alt="">
+            <span>Gare Part-Dieu</span>
+          </a>
+          <a href="#reservation" data-place="Gare de Lyon Perrache">
+            <img src="images/perrache.jpg" loading="lazy" alt="">
+            <span>Gare Perrache</span>
+          </a>
+          <a href="#reservation" data-place="Place Bellecour, Lyon">
+            <img src="images/bellecour.jpg" loading="lazy" alt="">
+            <span>Lyon centre · Bellecour</span>
+          </a>
         </div>
+        <details class="credits">
+          <summary>Crédits photos</summary>
+          Photos redimensionnées et recadrées sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> via Wikimedia Commons.
+          <a href="https://commons.wikimedia.org/wiki/File:LyonStExepuryNOV2018-1.jpg">Aéroport Lyon-Saint-Exupéry</a> — Milliped ·
+          <a href="https://commons.wikimedia.org/wiki/File:Gare_Part-Dieu_%28Lyon%2C_2025%29.jpg">Gare Part-Dieu</a> — Corentin Eustacchi ·
+          <a href="https://commons.wikimedia.org/wiki/File:Gare_de_Lyon-Perrache_%282026%29.jpg">Gare Perrache</a> — Corentin Eustacchi ·
+          <a href="https://commons.wikimedia.org/wiki/File:Place_Bellecour_%28Lyon%2C_2024%2C_version_recentr%C3%A9e_2%29.jpg">Lyon centre · Bellecour</a> — Corentin Eustacchi
+        </details>
       </div>
     </section>
 
-    <section id="faq">
+    <section id="faq" aria-labelledby="faq-title">
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">Questions fréquentes</div>
-          <h2>Tout savoir avant votre trajet</h2>
-          <p>Les réponses aux questions les plus courantes sur nos prestations de chauffeur privé à Lyon.</p>
+          <h2 id="faq-title">Avant votre trajet</h2>
         </div>
-
         <div class="faq-list">
           <details class="faq-item" open>
-            <summary>Que se passe-t-il si mon vol à Lyon-Saint-Exupéry ou mon train a du retard ?</summary>
-            <p>Indiquez votre numéro de vol ou de train lors de la réservation. Votre chauffeur suit l'horaire en temps réel et adapte sa prise en charge sans frais supplémentaires liés au retard.</p>
+            <summary>Comment réserver un VTC à Lyon sur WhatsApp ?</summary>
+            <p>Remplissez le <a href="#reservation">formulaire de trajet</a>, puis cliquez sur « Continuer sur WhatsApp ». Vérifiez le message et envoyez-le. Votre réservation est confirmée uniquement lorsque le chauffeur vous donne son accord. Sans WhatsApp, appelez le <a href="tel:+33758515356">07 58 51 53 56</a>.</p>
           </details>
           <details class="faq-item">
-            <summary>Le tarif est-il connu avant de monter à bord ?</summary>
-            <p>Oui. Chaque prestation R-Driver Lyon fait l'objet d'un tarif fixe validé avant le départ, incluant les péages et l'approche du véhicule.</p>
+            <summary>Quelle est la différence entre un taxi et un VTC ?</summary>
+            <p>Un taxi peut prendre des passagers en station ou dans la rue dans sa zone autorisée. Un VTC se réserve à l’avance. R-Driver Lyon est un service de VTC. Vous convenez du lieu et de l’heure de départ avec votre chauffeur avant la course.</p>
           </details>
           <details class="faq-item">
-            <summary>Proposez-vous des sièges auto ou rehausseurs pour enfants ?</summary>
-            <p>Précisez vos besoins dans la demande WhatsApp. Le chauffeur vous confirmera la disponibilité du siège adapté.</p>
+            <summary>Comment connaître le prix de mon trajet ?</summary>
+            <p>Indiquez les adresses de départ et d’arrivée, la date, l’heure et le nombre de passagers. Précisez les éventuels arrêts en chemin. Le chauffeur vous communique le tarif avant que vous confirmiez la course.</p>
           </details>
           <details class="faq-item">
-            <summary>Peut-on obtenir une facture avec TVA pour une entreprise ?</summary>
-            <p>Oui, une facture détaillée avec TVA récupérable vous est transmise par e-mail après chaque course ou en relevé mensuel pour les comptes sociétés.</p>
+            <summary>Où retrouver mon chauffeur à la gare ou à l’aéroport ?</summary>
+            <p>À Lyon Part-Dieu ou Perrache, précisez votre gare, votre numéro de train et l’heure d’arrivée. À l’aéroport Lyon-Saint-Exupéry, indiquez le vol et le terminal si vous le connaissez. Le chauffeur vous précisera le point de rendez-vous par message.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Que faire si mon train ou mon vol a du retard ?</summary>
+            <p>Prévenez le chauffeur dès que vous connaissez votre nouvelle heure d’arrivée. Il vous indiquera si la prise en charge peut être décalée et si le tarif change.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Quel véhicule prévoir pour mon groupe et mes bagages ?</summary>
+            <p>Renseignez le nombre de passagers, enfants compris, et de bagages. Dans « Précisions », signalez les objets encombrants ou le besoin d’un siège enfant. Le chauffeur vérifiera qu’un véhicule adapté est disponible.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Comment modifier ou annuler une réservation ?</summary>
+            <p>Répondez au message de confirmation sur WhatsApp ou appelez le chauffeur dès que possible. Rappelez la date et l’heure du trajet et demandez une confirmation de la modification ou de l’annulation.</p>
           </details>
         </div>
       </div>
@@ -195,10 +252,13 @@
     <div class="container cta">
       <div class="cta-panel">
         <div>
-          <h2>Besoin d'un chauffeur à Lyon ?</h2>
-          <p>Réservez votre trajet à l'avance ou contactez-nous directement pour une demande sur mesure.</p>
+          <h2>Un trajet à <em>prévoir ?</em></h2>
+          <p>Envoyez votre demande sur WhatsApp ou appelez votre chauffeur pour connaître le tarif et ses disponibilités.</p>
         </div>
-        <a class="btn btn-primary" href="#reservation">Réserver mon trajet ↗</a>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="#reservation">Préparer ma demande <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-outline-light" href="tel:+33758515356">Appeler le 07 58 51 53 56</a>
+        </div>
       </div>
     </div>
   </main>
@@ -220,27 +280,36 @@
               <small>LYON · CHAUFFEUR PRIVÉ</small>
             </span>
           </a>
-          <p>Votre partenaire mobilité privée à Lyon, en région Auvergne-Rhône-Alpes et vers toutes destinations nationales ou européennes.</p>
+          <p>Chauffeur VTC sur réservation à Lyon et dans sa métropole. Transferts vers les gares, l’aéroport et trajets longue distance.</p>
         </div>
-        <div>
+        <nav aria-label="Pied de page">
           <h3>Navigation</h3>
           <ul>
             <li><a href="#accueil">Accueil</a></li>
             <li><a href="#prestations">Prestations</a></li>
+            <li><a href="#chauffeur">Votre chauffeur</a></li>
+            <li><a href="#destinations">Destinations</a></li>
             <li><a href="#faq">FAQ</a></li>
             <li><a href="#reservation">Réservation</a></li>
           </ul>
-        </div>
+        </nav>
         <div>
-          <h3>Contact</h3>
+          <h3>Contacter le chauffeur</h3>
           <ul>
             <li><a href="tel:+33758515356">07 58 51 53 56</a></li>
             <li><a href="mailto:contact@rdriver-lyon.fr">contact@rdriver-lyon.fr</a></li>
-            <li>Lyon &amp; Métropole, France</li>
+            <li><a href="https://wa.me/33758515356">Écrire sur WhatsApp <span aria-hidden="true">↗</span></a></li>
           </ul>
         </div>
       </div>
-      <div class="copyright"><span>© 2026 R-Driver Lyon. Tous droits réservés.</span><span>Mentions légales · Politique de confidentialité</span></div>
+      <div class="copyright">
+        <span>© 2026 R-Driver Lyon</span>
+        <details>
+          <summary>Données de réservation</summary>
+          <p>Pour suggérer des lieux, le site transmet le texte saisi dans les champs d’adresse à Photon (Komoot). Lorsque vous continuez sur WhatsApp, les informations du trajet sont transmises à WhatsApp pour préparer le message. Vérifiez-le avant de l’envoyer au chauffeur.</p>
+        </details>
+        <a href="#accueil">Haut de page ↑</a>
+      </div>
     </div>
   </footer>
 
