@@ -76,7 +76,7 @@ form.addEventListener('submit', event => {
     'Voyageurs : ' + passengers.value,
     bags.value && 'Bagages : ' + bags.value,
     notes.value.trim() && 'Précisions : ' + notes.value.trim(),
-    'Pouvez-vous me confirmer votre disponibilité et le tarif ?'
+    'Pouvez-vous me confirmer votre disponibilité ?'
   ].filter(Boolean).join('\n');
   const phone = document.querySelector('a[href^="tel:"]').getAttribute('href').replace(/\D/g, '');
   window.location.assign('https://wa.me/' + phone + '?text=' + encodeURIComponent(message));
