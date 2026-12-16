@@ -17,49 +17,44 @@ if (menuButton && navLinks) {
   });
 }
 
-// Préremplit la date avec aujourd'hui (date locale du navigateur).
-const dateInput = document.getElementById('date');
-if (dateInput) {
-  const today = new Date();
-  const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
-    .toISOString()
-    .slice(0, 10);
-  dateInput.min = localDate;
-  dateInput.value = localDate;
-}
+const form = document.querySelector('#bookingForm');
+const { date, time, pickup, dropoff, passengers, bags, notes } = form.elements;
+const paris = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+});
+const nowInParis = () => paris.format(new Date());
+date.min = nowInParis().slice(0, 10);
+date.value = date.min;
+form.addEventListener('input', () => {
+  for (const field of [pickup, dropoff, time]) field.setCustomValidity('');
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const now = nowInParis();
+  date.min = now.slice(0, 10);
+  for (const field of [pickup, dropoff]) {
+    field.setCustomValidity(field.value.trim() ? '' : 'Précisez le lieu.');
+  }
+  time.setCustomValidity(date.value + ' ' + time.value <= now
+    ? 'Choisissez un horaire à venir (heure de Paris).' : '');
+  if (!form.reportValidity()) return;
 
-// Gestion de la demande de réservation R-Driver Lyon (démo front-end).
-const bookingForm = document.getElementById('bookingForm');
-const formMessage = document.getElementById('formMessage');
+  const message = [
+    'Bonjour R-Driver Lyon, je souhaite réserver un trajet.',
+    'Départ : ' + pickup.value.trim(),
+    'Destination : ' + dropoff.value.trim(),
+    'Le ' + date.value.split('-').reverse().join('/') + ' à ' + time.value + ' (heure de Paris)',
+    'Voyageurs : ' + passengers.value,
+    bags.value && 'Bagages : ' + bags.value,
+    notes.value.trim() && 'Précisions : ' + notes.value.trim(),
+    'Pouvez-vous me confirmer votre disponibilité et le tarif ?'
+  ].filter(Boolean).join('\n');
+  const phone = document.querySelector('a[href^="tel:"]').getAttribute('href').replace(/\D/g, '');
+  window.location.assign('https://wa.me/' + phone + '?text=' + encodeURIComponent(message));
+});
+form.querySelector('[type="submit"]').disabled = false;
 
-if (bookingForm && formMessage) {
-  bookingForm.addEventListener('submit', event => {
-    event.preventDefault();
-    const form = event.currentTarget;
-    if (!form.reportValidity()) return;
-
-    const data = new FormData(form);
-    const summary = [
-      'Nouvelle demande de trajet — R-Driver Lyon :',
-      `Départ : ${data.get('pickup')}`,
-      `Destination : ${data.get('dropoff')}`,
-      `Date : ${data.get('date')} à ${data.get('time')}`,
-      `Passagers : ${data.get('passengers')}`,
-      `Gamme : ${data.get('vehicle')}`,
-      `E-mail : ${data.get('email')}`
-    ].join('\n');
-
-    formMessage.textContent =
-      `Merci ! Votre demande (${data.get('pickup')} → ${data.get('dropoff')}) est enregistrée pour R-Driver Lyon. Connectez ce formulaire à un service d'envoi (ex. Formspree, EmailJS ou backend) pour recevoir les alertes par e-mail.`;
-    formMessage.style.color = '#0f1722';
-    formMessage.style.fontWeight = '600';
-
-    console.log(summary);
-  });
-}
-// get list positions
-
-// Autocomplétion gratuite via Photon API (OpenStreetMap) centrée sur Lyon
 const PRESET_PICKUPS = [
   { title: 'Gare de Lyon Part-Dieu', sub: '69003 Lyon · Accès dépose-minute' },
   { title: 'Gare de Lyon Perrache', sub: '69002 Lyon · Presqu’île' },
@@ -72,7 +67,7 @@ const PRESET_DROPOFFS = [
   { title: 'Aéroport Lyon-Saint-Exupéry (LYS)', sub: 'Transfert direct · Suivi de vol inclus' },
   { title: 'Aéroport de Genève-Cointrin (GVA)', sub: 'Transfert longue distance · Suisse' },
   { title: 'Gare de Lyon Part-Dieu', sub: '69003 Lyon' },
-  { title: 'Stations des Alpes (Val d’Isère, Courchevel, Méribel)', sub: 'Transfert montagne · Berline ou Van' },
+  { title: 'Stations des Alpes (Val d’Isère, Courchevel, Méribel)', sub: 'Transfert montagne' },
   { title: 'Annecy & Lac d’Annecy', sub: '74000 Annecy · Trajet régional' },
   { title: 'Mise à disposition — Demi-journée (4h)', sub: 'Chauffeur dédié à Lyon et sa région' },
   { title: 'Mise à disposition — Journée complète (8h)', sub: 'Congrès, événements & déplacements VIP' }
@@ -192,51 +187,3 @@ function attachAddressAutocomplete(inputId, listId, presets) {
 
 attachAddressAutocomplete('pickup', 'pickupSuggestions', PRESET_PICKUPS);
 attachAddressAutocomplete('dropoff', 'dropoffSuggestions', PRESET_DROPOFFS);
-
-// Connect to php
-
-const formMessage = document.getElementById('formMessage');
-
-if (bookingForm && formMessage) {
-  bookingForm.addEventListener('submit', async event => {
-    event.preventDefault();
-    const form = event.currentTarget;
-    if (!form.reportValidity()) return;
-
-    const submitBtn = form.querySelector('button[type="submit"]');
-    if (submitBtn) submitBtn.disabled = true;
-
-    formMessage.textContent = 'Enregistrement de votre trajet en cours...';
-    formMessage.style.color = '#465366';
-
-    try {
-      const response = await fetch('save_trajet.php', {
-        method: 'POST',
-        body: new FormData(form)
-      });
-
-      const result = await response.json();
-
-      if (!response.ok || !result.ok) {
-        formMessage.textContent = result.message || 'Impossible d’enregistrer la demande.';
-        formMessage.style.color = '#b91c1c';
-        return;
-      }
-
-      formMessage.textContent = `${result.message} (Référence #${result.id})`;
-      formMessage.style.color = '#0f1722';
-      formMessage.style.fontWeight = '600';
-      form.reset();
-
-      if (dateInput && localDate) {
-        dateInput.min = localDate;
-        dateInput.value = localDate;
-      }
-    } catch (err) {
-      formMessage.textContent = 'Erreur réseau : vérifiez que votre serveur PHP/Apache tourne.';
-      formMessage.style.color = '#b91c1c';
-    } finally {
-      if (submitBtn) submitBtn.disabled = false;
-    }
-  });
-}

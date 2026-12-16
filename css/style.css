@@ -149,7 +149,7 @@ header {
   inset: 0;
   background:
     linear-gradient(95deg, rgba(15, 23, 34, 0.96) 0%, rgba(15, 23, 34, 0.84) 52%, rgba(15, 23, 34, 0.55) 100%),
-    url("https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1600&q=85") center right/cover no-repeat;
+    url("../images/accueil.jpg") center right/cover no-repeat;
   pointer-events: none;
 }
 .hero::after {
@@ -321,33 +321,8 @@ h2 { color: var(--navy); font-size: clamp(34px, 4vw, 48px); line-height: 1.08; m
 }
 .text-link:hover { color: var(--champagne-dark); }
 
-/* Fleet */
-.fleet { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.fleet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.fleet-card {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-  transition: transform 0.25s, box-shadow 0.25s;
-}
-.fleet-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-.fleet-card img { width: 100%; height: 215px; object-fit: cover; display: block; }
-.fleet-info { padding: 22px; }
-.fleet-info h3 { margin: 11px 0 7px; color: var(--navy); font-family: "Cormorant Garamond", serif; font-size: 25px; }
-.fleet-info p { color: var(--ink-soft); font-size: 13px; margin-bottom: 6px; }
-.pill {
-  display: inline-block;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: var(--navy);
-  color: var(--champagne);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-}
-
 /* Steps */
+.journey { background: var(--bg-soft); }
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
 .step {
   text-align: center;
@@ -414,7 +389,7 @@ footer a:hover { color: var(--champagne); }
   .nav-links { gap: 16px; font-size: 12px; }
   .hero-inner { grid-template-columns: 1fr 0.95fr; gap: 28px; }
   .benefit-grid { grid-template-columns: repeat(2, 1fr); }
-  .service-grid, .fleet-grid { grid-template-columns: repeat(2, 1fr); }
+  .service-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 700px) {
@@ -445,12 +420,13 @@ footer a:hover { color: var(--champagne); }
   .booking-card { padding: 24px; }
   .benefit-grid { gap: 17px 10px; }
   section { padding: 68px 0; }
-  .service-grid, .fleet-grid, .steps { grid-template-columns: 1fr; }
+  .service-grid, .steps { grid-template-columns: 1fr; }
   .service-image { height: 220px; }
   .cta { padding-bottom: 65px; }
   .cta-panel { padding: 32px 24px; align-items: flex-start; flex-direction: column; }
   .footer-grid { grid-template-columns: 1fr; gap: 25px; }
   .copyright { flex-direction: column; }
+  body:has(#reservation:focus-within) .mobile-call { display: none; }
   .mobile-call { display: flex; position: fixed; z-index: 30; bottom: 12px; left: 15px; right: 15px; }
   .mobile-call .btn { width: 100%; box-shadow: 0 10px 26px rgba(9, 14, 22, 0.35); }
   body { padding-bottom: 68px; }
@@ -463,44 +439,6 @@ footer a:hover { color: var(--champagne); }
   .benefit-grid { grid-template-columns: 1fr 1fr; }
   .benefit { align-items: flex-start; }
   h1 { font-size: 38px; }
-}
-
-/* Formula comparison table */
-.table-wrap {
-  overflow-x: auto;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: 0 14px 36px rgba(15, 23, 34, 0.06);
-}
-.service-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 680px;
-  font-size: 13.5px;
-}
-.service-table th,
-.service-table td {
-  padding: 18px 20px;
-  text-align: left;
-  border-bottom: 1px solid var(--line);
-  vertical-align: top;
-}
-.service-table thead th {
-  background: var(--navy);
-  color: var(--white);
-  font-weight: 600;
-  font-size: 13px;
-  letter-spacing: 0.03em;
-}
-.service-table thead th:first-child {
-  color: var(--champagne);
-}
-.service-table tbody tr:last-child td {
-  border-bottom: 0;
-}
-.service-table tbody tr:nth-child(even) {
-  background: #fafbfd;
 }
 
 /* FAQ Accordion */

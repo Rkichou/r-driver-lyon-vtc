@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="R-Driver Lyon — Service de chauffeur privé VTC haut de gamme à Lyon, gares, aéroport Lyon-Saint-Exupéry, prestations, formules et FAQ.">
+  <meta name="description" content="R-Driver Lyon — Service de chauffeur privé VTC haut de gamme à Lyon, gares, aéroport Lyon-Saint-Exupéry, réservation par WhatsApp.">
   <title>R-Driver Lyon — Chauffeur Privé &amp; Transferts VTC</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,8 +13,8 @@
 <body>
   <div class="topline">
     <div class="container topline-inner">
-      <span>Chauffeur privé VTC · Lyon, Gares &amp; Aéroport · Sur réservation 24/7</span>
-      <span>Ligne directe : <a href="tel:+33400000000">04 00 00 00 00</a></span>
+      <span>Chauffeur privé VTC · Lyon, Gares &amp; Aéroport · Sur réservation</span>
+      <span>Ligne directe : <a href="tel:+33758515356">07 58 51 53 56</a></span>
     </div>
   </div>
 
@@ -37,8 +37,6 @@
       <nav class="nav-links" aria-label="Navigation principale">
         <a href="#accueil">Accueil</a>
         <a href="#prestations">Prestations</a>
-        <a href="#formules">Formules</a>
-        <a href="#vehicules">Flotte</a>
         <a href="#faq">FAQ</a>
         <a class="btn btn-primary" href="#reservation">Réserver un chauffeur <span>↗</span></a>
       </nav>
@@ -64,10 +62,10 @@
         </div>
 
         <div class="booking-card" id="reservation">
-          <div class="card-badge">Estimation &amp; Réservation</div>
+          <div class="card-badge">Demande de réservation</div>
           <h2>Planifiez votre course</h2>
-          <p class="sub">Renseignez votre itinéraire pour recevoir votre confirmation rapide.</p>
-          <form id="bookingForm">
+          <p class="sub">Votre chauffeur adapte le véhicule au nombre de passagers et de bagages.</p>
+          <form id="bookingForm" method="post">
             <div class="form-grid">
           <div class="field full autocomplete-wrap">
                 <label for="pickup">Lieu de prise en charge</label>
@@ -76,7 +74,7 @@
               </div>
               <div class="field full autocomplete-wrap">
                 <label for="dropoff">Destination ou prestation</label>
-                <input id="dropoff" name="dropoff" placeholder="Saisir une destination ou formule..." autocomplete="off" required>
+                <input id="dropoff" name="dropoff" placeholder="Saisir une destination ou prestation..." autocomplete="off" required>
                 <ul class="suggestions-list" id="dropoffSuggestions" role="listbox" aria-label="Suggestions de destination"></ul>
               </div>
               <div class="field">
@@ -88,26 +86,24 @@
                 <input id="time" name="time" type="time" required>
               </div>
               <div class="field">
-                <label for="passengers">Passagers</label>
-                <select id="passengers" name="passengers">
+                <label for="passengers">Nombre de passagers</label>
+                <select id="passengers" name="passengers" required>
                   <option>1 passager</option><option>2 passagers</option><option>3 passagers</option>
                   <option>4 passagers</option><option>5 passagers</option><option>6 passagers</option>
                   <option>7 passagers</option><option>8 passagers</option>
                 </select>
               </div>
               <div class="field">
-                <label for="vehicle">Gamme de véhicule</label>
-                <select id="vehicle" name="vehicle">
-                  <option>Berline Business</option><option>Van Executive</option><option>Berline Première Classe</option>
-                </select>
+                <label for="bags">Bagages</label>
+                <input id="bags" name="bags" type="number" min="0" inputmode="numeric" placeholder="Facultatif">
               </div>
               <div class="field full">
-                <label for="email">Votre adresse e-mail</label>
-                <input id="email" name="email" type="email" placeholder="vous@exemple.fr" required>
+                <label for="notes">Précisions (facultatif)</label>
+                <input id="notes" name="notes" maxlength="300" placeholder="Nom, vol, train, siège enfant…">
               </div>
             </div>
-            <button class="btn btn-primary" type="submit">Demander mon trajet <span>→</span></button>
-            <p class="form-note">Sans engagement · Réponse garantie par R-Driver Lyon</p>
+            <button class="btn btn-primary" type="submit" disabled>Continuer sur WhatsApp <span>→</span></button>
+            <p class="form-note">Envoyez le message dans WhatsApp. Le chauffeur vous répondra pour confirmer le trajet.</p>
             <p id="formMessage" class="form-note" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -132,7 +128,7 @@
         </div>
         <div class="service-grid">
           <article class="service-card">
-            <div class="service-image" style="background-image:url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80')"></div>
+            <div class="service-image" style="background-image:url('images/aeroport.jpg')"></div>
             <div class="service-content">
               <h3>Transferts Aéroports</h3>
               <p>Liaisons directes avec Lyon-Saint-Exupéry, Genève Cointrin et Grenoble avec suivi automatique des horaires de vol.</p>
@@ -140,7 +136,7 @@
             </div>
           </article>
           <article class="service-card">
-            <div class="service-image" style="background-image:url('https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=900&q=80')"></div>
+            <div class="service-image" style="background-image:url('images/gare.jpg')"></div>
             <div class="service-content">
               <h3>Gares &amp; Longues Distances</h3>
               <p>Prise en charge fluide à Part-Dieu et Perrache, ainsi que trajets vers les stations de ski, Annecy, Chambéry et grandes métropoles.</p>
@@ -148,7 +144,7 @@
             </div>
           </article>
           <article class="service-card">
-            <div class="service-image" style="background-image:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80')"></div>
+            <div class="service-image" style="background-image:url('images/affaires.jpg')"></div>
             <div class="service-content">
               <h3>Mise à Disposition &amp; Affaires</h3>
               <p>Chauffeur dédié à l'heure, à la demi-journée ou à la journée pour Eurexpo, séminaires, dîners, mariages et escapades viticoles.</p>
@@ -159,92 +155,7 @@
       </div>
     </section>
 
-    <section class="fleet" id="formules">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">Comparatif des formules</div>
-          <h2>Quelle formule choisir ?</h2>
-          <p>Trois modes de réservation adaptés à votre déplacement, toujours avec tarif confirmé à l'avance.</p>
-        </div>
-
-        <div class="table-wrap">
-          <table class="service-table">
-            <thead>
-              <tr>
-                <th>Critères</th>
-                <th>Transfert Simple</th>
-                <th>Aller-Retour Planifié</th>
-                <th>Mise à Disposition</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Usage idéal</strong></td>
-                <td>Aéroport LYS, gares Part-Dieu / Perrache, trajet direct</td>
-                <td>Déplacement professionnel sur la journée, dîner ou soirée</td>
-                <td>Salons Eurexpo, roadshow, événement privé, Beaujolais</td>
-              </tr>
-              <tr>
-                <td><strong>Tarification</strong></td>
-                <td>Forfait fixe défini avant la course</td>
-                <td>Forfait aller-retour préférentiel</td>
-                <td>Forfait horaire (2h, demi-journée ou journée complète)</td>
-              </tr>
-              <tr>
-                <td><strong>Attente &amp; suivi</strong></td>
-                <td>Suivi de vol/train + attente offerte incluse</td>
-                <td>Horaires synchronisés pour l'aller et le retour</td>
-                <td>Chauffeur dédié sur place, itinéraire libre à la demande</td>
-              </tr>
-              <tr>
-                <td><strong>Bagages &amp; accueil</strong></td>
-                <td>Accueil pancarte nominative + aide aux bagages</td>
-                <td>Accueil personnalisé à chaque étape</td>
-                <td>Gestion multi-arrêts et logistique VIP</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section id="vehicules">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">Notre flotte</div>
-          <h2>Une sélection de véhicules irréprochables</h2>
-          <p>Des intérieurs soignés et silencieux pour travailler ou vous détendre durant vos déplacements.</p>
-        </div>
-        <div class="fleet-grid">
-          <article class="fleet-card">
-            <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80" alt="Berline Business noire">
-            <div class="fleet-info">
-              <span class="pill">1 à 3 passagers · 3 bagages</span>
-              <h3>Berline Business</h3>
-              <p>L'équilibre parfait entre discrétion, sobriété et confort pour vos trajets quotidiens ou professionnels.</p>
-            </div>
-          </article>
-          <article class="fleet-card">
-            <img src="https://images.unsplash.com/photo-1566933293069-b55c7f326dd4?auto=format&fit=crop&w=900&q=80" alt="Van Executive spacieux">
-            <div class="fleet-info">
-              <span class="pill">Jusqu'à 7 passagers · 7 bagages</span>
-              <h3>Van Executive</h3>
-              <p>Configuration salon modulable idéale pour les équipes, familles et transferts vers les stations de ski.</p>
-            </div>
-          </article>
-          <article class="fleet-card">
-            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80" alt="Berline Première Classe">
-            <div class="fleet-info">
-              <span class="pill">1 à 3 passagers · Prestige</span>
-              <h3>Berline Première Classe</h3>
-              <p>Finition haute couture et espace arrière étendu pour vos invités VIP et occasions d'exception.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="fleet" id="etapes">
+    <section class="journey" id="etapes">
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">En toute simplicité</div>
@@ -252,8 +163,8 @@
           <p>Une organisation fluide de votre demande jusqu'à votre arrivée à destination.</p>
         </div>
         <div class="steps">
-          <div class="step"><div class="step-number">01</div><h3>Indiquez votre itinéraire</h3><p>Renseignez vos adresses, horaires et préférences de véhicule en moins d'une minute.</p></div>
-          <div class="step"><div class="step-number">02</div><h3>Validation immédiate</h3><p>Nous vous confirmons la prise en charge ainsi que le tarif fixe de votre prestation.</p></div>
+          <div class="step"><div class="step-number">01</div><h3>Indiquez votre itinéraire</h3><p>Renseignez vos adresses, horaires et nombre de passagers.</p></div>
+          <div class="step"><div class="step-number">02</div><h3>Demande sur WhatsApp</h3><p>Envoyez le message prérempli et attendez la confirmation du chauffeur et du tarif.</p></div>
           <div class="step"><div class="step-number">03</div><h3>Voyagez sereinement</h3><p>Votre chauffeur R-Driver Lyon vous accueille ponctuellement à l'adresse convenue.</p></div>
         </div>
       </div>
@@ -278,7 +189,7 @@
           </details>
           <details class="faq-item">
             <summary>Proposez-vous des sièges auto ou rehausseurs pour enfants ?</summary>
-            <p>Oui, sur simple demande lors de la réservation, nous équipons gratuitement la berline ou le van d'un siège bébé ou d'un rehausseur adapté.</p>
+            <p>Précisez vos besoins dans la demande WhatsApp. Le chauffeur vous confirmera la disponibilité du siège adapté.</p>
           </details>
           <details class="faq-item">
             <summary>Peut-on obtenir une facture avec TVA pour une entreprise ?</summary>
@@ -323,8 +234,6 @@
           <ul>
             <li><a href="#accueil">Accueil</a></li>
             <li><a href="#prestations">Prestations</a></li>
-            <li><a href="#formules">Formules</a></li>
-            <li><a href="#vehicules">Notre flotte</a></li>
             <li><a href="#faq">FAQ</a></li>
             <li><a href="#reservation">Réservation</a></li>
           </ul>
@@ -332,7 +241,7 @@
         <div>
           <h3>Contact</h3>
           <ul>
-            <li><a href="tel:+33758515356">0758515356</a></li>
+            <li><a href="tel:+33758515356">07 58 51 53 56</a></li>
             <li><a href="mailto:contact@rdriver-lyon.fr">contact@rdriver-lyon.fr</a></li>
             <li>Lyon &amp; Métropole, France</li>
           </ul>
