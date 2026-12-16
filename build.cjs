@@ -1,9 +1,11 @@
 // Build statique sans dépendance. Par défaut, la préversion reste non indexable.
 const fs = require('node:fs');
 const publicUrl = process.env.SITE_URL;
-const production = process.env.VERCEL_ENV === 'production' || process.argv.includes('--production');
+const primary = process.env.VERCEL_ENV === 'production';
+const production = process.argv.includes('--production') || (primary && Boolean(publicUrl));
 if (production && !publicUrl) throw Error('SITE_URL est obligatoire en production.');
-const origin = publicUrl || (process.env.VERCEL_URL && 'https://' + process.env.VERCEL_URL);
+const host = (primary && process.env.VERCEL_PROJECT_PRODUCTION_URL) || process.env.VERCEL_URL;
+const origin = publicUrl || (host && 'https://' + host);
 if (origin && !/^https:\/\/[a-z0-9.-]+\/?$/i.test(origin)) throw Error('URL HTTPS attendue sans chemin');
 const base = origin ? new URL(origin).origin + '/' : '';
 const pages = ['index.html', 'vtc-bellecour.html', 'vtc-perrache.html', 'vtc-part-dieu.html', 'vtc-saint-exupery.html', 'mentions-legales.html', 'confidentialite.html'];

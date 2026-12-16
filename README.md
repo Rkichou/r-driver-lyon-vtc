@@ -8,7 +8,7 @@ Avec Node 22, lancer `node build.cjs` puis servir uniquement le dossier dist. Le
 
 ## Publication
 
-Finaliser les informations de l’entreprise, l’hébergement, la conservation des données et la médiation dans les deux documents. Vérifier la capacité, les conditions commerciales et tester le lien WhatsApp sur téléphone. Configurer SITE_URL et lancer `node build.cjs --production` depuis une copie propre. Sur Vercel, VERCEL_ENV=production active les mêmes contrôles. Vérifier ensuite le domaine dans Search Console et soumettre /sitemap.xml.
+Finaliser les informations de l’entreprise, l’hébergement, la conservation des données et la médiation dans les deux documents. Vérifier la capacité, les conditions commerciales et tester le lien WhatsApp sur téléphone. Configurer SITE_URL et lancer `node build.cjs --production` depuis une copie propre. Sur Vercel, sans SITE_URL, le domaine principal reste une préversion publique non indexable. Définir SITE_URL en production uniquement après finalisation des documents active les contrôles de publication. Vérifier ensuite le domaine dans Search Console et soumettre /sitemap.xml.
 
 ## Images
 
