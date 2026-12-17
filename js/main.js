@@ -257,6 +257,6 @@ if (!reducedMotion.matches && 'IntersectionObserver' in window) {
     }
   }, { threshold:0.06 });
   document.querySelectorAll(
-    '.benefit, .section-head, .service-card, .driver-photo, .driver-copy, .places a, .cta-panel, .footer-grid > *'
+    '.benefit, #faq .section-head, .driver-photo, .driver-copy, .cta-panel, .footer-grid > *'
   ).forEach(element => reveals.observe(element));
 }
