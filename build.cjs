@@ -23,6 +23,6 @@ for (const name of pages) {
   if (production) html = html.replace('content="noindex"', 'content="index,follow"');
   fs.writeFileSync('dist/' + name, html);
 }
-for (const dir of ['css','js','fonts','images','favicon.svg']) fs.cpSync(dir, 'dist/' + dir, {recursive:true});
+for (const dir of ['css','js','fonts','images','favicon.svg','favicon-96.png']) fs.cpSync(dir, 'dist/' + dir, {recursive:true});
 fs.writeFileSync('dist/robots.txt', 'User-agent: *\nAllow: /\n' + (production ? 'Sitemap: ' + base + 'sitemap.xml\n' : ''));
 fs.writeFileSync('dist/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.join('\n') + '\n</urlset>\n');
