@@ -5,7 +5,6 @@ function setMenu(open) {
   navLinks.classList.toggle('open', open);
   menuButton.setAttribute('aria-expanded', String(open));
   menuButton.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
-  menuButton.textContent = open ? '×' : '☰';
 }
 menuButton.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
 document.addEventListener('click', event => {
@@ -191,4 +190,73 @@ const params = new URLSearchParams(location.search);
 for (const link of document.querySelectorAll('[data-id]')) {
   if (params.get('lieu') === link.dataset.id) dropoff.value = link.dataset.place;
   if (params.get('depart') === link.dataset.id) pickup.value = link.dataset.place;
+}
+
+// Les éléments restent visibles sans JavaScript et en mode mouvement réduit.
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const header = document.querySelector('header');
+const home = document.querySelector('.hero');
+const booking = document.querySelector('#reservation');
+const backTop = document.querySelector('.back-top');
+const footer = document.querySelector('footer');
+const navSections = [...navLinks.querySelectorAll('a')].map(link => ({
+  link, section: document.querySelector(link.hash)
+}));
+
+function updateNavigation() {
+  header.classList.toggle('compact', scrollY > 60);
+  const marker = Math.min(180, innerHeight * 0.3);
+  for (const { link, section } of navSections) {
+    const rect = section.getBoundingClientRect();
+    if (rect.top <= marker && rect.bottom > marker) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+  backTop.classList.toggle('shown', scrollY > home.offsetHeight && footer.getBoundingClientRect().top > innerHeight);
+}
+let pending = false;
+function scheduleNavigation() {
+  if (pending) return;
+  pending = true;
+  requestAnimationFrame(() => {
+    pending = false;
+    updateNavigation();
+  });
+}
+window.addEventListener('scroll', scheduleNavigation, { passive:true });
+window.addEventListener('resize', scheduleNavigation);
+window.addEventListener('pageshow', updateNavigation);
+updateNavigation();
+
+if (!reducedMotion.matches && !location.hash) {
+  home.classList.add('intro');
+  setTimeout(() => home.classList.remove('intro'), 500);
+}
+booking.addEventListener('animationend', event => {
+  if (event.animationName === 'highlight') booking.classList.remove('flash');
+});
+document.querySelectorAll('[data-place], .service-card .text-link').forEach(link => {
+  link.addEventListener('click', () => {
+    if (!reducedMotion.matches) booking.classList.add('flash');
+  });
+});
+
+if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+  const reveals = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const element = entry.target;
+      reveals.unobserve(element);
+      if (element.matches(':focus-within') || entry.boundingClientRect.top < 0) continue;
+      element.classList.add('entered');
+      const finish = () => element.classList.remove('entered');
+      element.addEventListener('focusin', finish, { once:true });
+      setTimeout(() => {
+        element.removeEventListener('focusin', finish);
+        finish();
+      }, element.matches('.cta-panel') ? 2850 : 1300);
+    }
+  }, { threshold:0.06 });
+  document.querySelectorAll(
+    '.benefit, .section-head, .service-card, .driver-photo, .driver-copy, .places a, .cta-panel, .footer-grid > *'
+  ).forEach(element => reveals.observe(element));
 }
