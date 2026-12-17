@@ -247,7 +247,30 @@ section:not(.hero) { padding: 92px 0; }
 h2 { color: var(--navy); font-size: clamp(34px, 4vw, 48px); line-height: 1.08; margin: 12px 0 14px; }
 .section-head p { color: var(--muted); margin: 0; font-size: 14.5px; }
 
+/* Halos des sections claires */
+:is(#prestations, #destinations, #faq) {
+  background:
+    radial-gradient(ellipse 85% var(--halo-height, clamp(240px, 27vw, 400px)) at var(--gold-position, 94% 80px),
+      color-mix(in srgb, var(--champagne) var(--gold-strength, 40%), transparent),
+      var(--champagne-soft) 52%, transparent 100%),
+    radial-gradient(ellipse 78% var(--halo-height, 340px) at var(--blue-position, 0 0),
+      color-mix(in srgb, var(--navy) 10%, transparent), transparent 100%),
+    var(--white);
+}
+:is(#prestations, #destinations, #faq) .eyebrow { color: #74552c; }
+#destinations {
+  --gold-position: 6% 80px;
+  --blue-position: 100% 0;
+}
+#faq {
+  --halo-height: clamp(240px, 30vw, 360px);
+  --gold-position: 100% var(--halo-height);
+  --blue-position: 0 var(--halo-height);
+  --gold-strength: 30%;
+}
+
 /* Services */
+#prestations { padding-top: clamp(42px, 7vw, 76px); }
 #prestations .section-head { max-width: 860px; text-wrap: balance; }
 .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .service-card {
@@ -298,7 +321,6 @@ h2 { color: var(--navy); font-size: clamp(34px, 4vw, 48px); line-height: 1.08; m
   .driver-copy { max-width:none; font-size:14px; }
 }
 
-#destinations { background:var(--bg-soft); }
 .places { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
 .places a { position:relative; isolation:isolate; display:flex; align-items:flex-end; overflow:hidden; background:var(--navy); color:white; border-radius:var(--radius); min-height:clamp(195px,20vw,275px); padding:24px; }
 .places img, .places a::before { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; }
