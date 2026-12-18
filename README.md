@@ -8,7 +8,7 @@ Avec Node 22, lancer `node build.cjs` puis servir uniquement le dossier dist. Le
 
 ## Publication
 
-Finaliser les informations de l’entreprise, l’hébergement, la conservation des données et la médiation dans les deux documents. Vérifier la capacité, les conditions commerciales et tester le lien WhatsApp sur téléphone. Sur Vercel en production ou avec node build.cjs --production, seules les cinq pages commerciales sont indexables et inscrites au sitemap de https://www.r-driver-lyon.fr/. Les documents juridiques restent en noindex et doivent encore être finalisés. Vérifier le domaine dans Search Console et soumettre /sitemap.xml.
+Finaliser les informations de l’entreprise, l’hébergement, la conservation des données et la médiation dans les deux documents. Vérifier la capacité, les conditions commerciales et tester le lien WhatsApp sur téléphone. Sur Vercel en production ou avec node build.cjs --production, les sept pages du site sont indexables et inscrites au sitemap de https://www.r-driver-lyon.fr/. Les documents juridiques sont inclus dans le sitemap. Vérifier le domaine dans Search Console et soumettre /sitemap.xml.
 
 ## Images
 

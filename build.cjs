@@ -18,9 +18,9 @@ for (const name of pages) {
   if (base) {
     html = html.replace('</head>', '  <link rel="canonical" href="' + url + '">\n  <meta property="og:url" content="' + url + '">\n</head>')
       .replace('content="images/partage.jpg"', 'content="' + base + 'images/partage.jpg"');
-    if (commercial && production) urls.push('<url><loc>' + url + '</loc></url>');
+    if (production) urls.push('<url><loc>' + url + '</loc></url>');
   }
-  if (production && commercial) html = html.replace('content="noindex"', 'content="index,follow"');
+  if (production) html = html.replace('content="noindex"', 'content="index,follow"');
   fs.writeFileSync('dist/' + name, html);
 }
 for (const dir of ['css','js','fonts','images','favicon.svg','favicon-96.png']) fs.cpSync(dir, 'dist/' + dir, {recursive:true});
